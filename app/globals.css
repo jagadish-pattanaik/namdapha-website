@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -23,4 +24,614 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  z-index: 2;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/my-background.gif') repeat;
+  background-size: auto;
+  background-position: top left;
+}
+
+/* ---------------- Hero Logo ---------------- */
+
+.hero-logo img {
+  width: 110px !important;
+  height: 110px !important;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* ---------------- Hero Content ---------------- */
+
+
+
+.hero-title {
+  font-size: 4rem;
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  color: #181028;
+  letter-spacing: -2px;
+}
+
+.hero-subtitle {
+  font-size: 1.35rem;
+  color: #181028;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  max-width: 600px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-btn {
+  font-size: 1.1rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.hero-btn.primary {
+  background: #181028;
+  color: #fff;
+}
+
+.hero-btn.primary:hover {
+  background: #3a2a5d;
+}
+
+.hero-btn.secondary {
+  background: #f3f3f3;
+  color: #181028;
+}
+
+.hero-btn.secondary:hover {
+  background: #e0e0e0;
+}
+
+.hero-image {
+  margin-top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  left: 0;
+  bottom: -60px;
+  z-index: 4;
+}
+
+.hero-image img {
+  border-radius: 2.5rem 2.5rem 0 0;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+  width: 90vw !important;
+  max-width: 1100px;
+  height: auto !important;
+}
+
+/* ---------------- Navbar ---------------- */
+
+.nh-navbar {
+  position: fixed;
+  top: 2.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 1300px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 25px;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.nh-navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.nh-logo-circle {
+  width: 75px;
+  height: 75px;
+  background: #000000;
+  background-image: url('/namdapha_logo.png');
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #fff;
+  margin-right: 16px;
+}
+
+.nh-navbar-menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.nh-navbar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-weight: 20px;
+  font-size: 1.1rem;
+  color: #000000;
+  border-radius: 20px;
+  padding: 7px 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  background: none;
+}
+
+.nh-navbar-item:hover {
+  background: #f4aff9;
+}
+
+.nh-navbar-icon.above {
+  font-size: 1.0rem;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.259);
+  border-radius: 30%;
+  padding: 7px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.nh-navbar-label {
+  font-size: 1.02rem;
+  line-height: 1.1;
+  background: none;
+}
+
+.nh-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 18px;
+}
+
+.nh-navbar-cta {
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.nh-navbar-cta:hover {
+  background: #181028;
+  transform: scale(1.05);
+}
+
+.nh-navbar-chatbot {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #949297;
+  border-radius: 25px;
+  padding: 10px 22px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 0;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nh-navbar-chatbot:hover {
+  background: #dfb9fe;
+  color: #000000;
+  border-color: #7C3AED;
+}
+
+/* ---------------- Hero Section ---------------- */
+
+.nh-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 70px;
+  margin-bottom: 00px;
+}
+
+.nh-hero-title {
+  font-size: 5rem;
+  font-family: serif;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: normal;
+ font-family: 'Times New Roman', Times, serif;
+}
+
+.nh-hero-subtitle {
+  font-size: 1.2rem;
+  color: #E5E7EB;
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.nh-hero-buttons {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nh-hero-btn {
+  font-size: 1rem;
+  padding: 12px 32px;
+  border-radius: 25px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.nh-hero-btn.primary {
+  background: #000000;
+  color: #fff;
+}
+
+.nh-hero-btn.primary:hover {
+  transform: scale(1.05);
+  background: #181028;
+}
+
+.nh-hero-btn.secondary {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+.nh-hero-btn.secondary:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.3);
+}
+
+.nh-hero-btn-icon {
+  margin-left: 8px;
+  font-size: 1.2em;
+}
+
+.nh-hero-image {
+  margin-top: 0%;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.nh-hero-img-placeholder {
+  width: 100vw !important;
+  max-width: 3200px;
+  height: auto !important;
+
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+}
+
+@keyframes nh-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+/* ---------------- Floating Chat ---------------- */
+
+.nh-floating-chat {
+  position: fixed;
+  bottom: 23px;
+  right: 32px;
+  width: 60px;
+  height: 60px;
+  background: #7C3AED;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  z-index: 200;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nh-floating-chat:hover {
+  background: #8B5CF6;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 900px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .hero-logo {
+    width: 90px;
+    height: 90px;
+    left: 16px;
+    top: 16px;
+  }
+  .hero-logo img {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  .hero-horizontal-bar {
+    top: 40px;
+    height: 32px;
+    border-radius: 16px;
+    width: 90vw;
+    max-width: 95vw;
+  }
+  .hero-content-bg {
+    padding: 1.2rem 1rem;
+    margin-top: 100px;
+  }
+  .hero-image img {
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+  .nh-navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 8px 8px;
+    top: 12px;
+  }
+  .nh-navbar-hamburger {
+    display: flex;
+  }
+  .nh-navbar-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100vw;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 12px 0 12px 0;
+    margin: 0;
+    border-radius: 0 0 18px 18px;
+    z-index: 105;
+  }
+  .nh-navbar-menu.open {
+    display: flex;
+  }
+  .nh-navbar-item.mobile {
+    flex-direction: row;
+    align-items: center;
+    width: 100vw;
+    border-radius: 0;
+    background: none;
+    padding: 16px 24px;
+    font-size: 1.15rem;
+    border-bottom: 1px solid #ede9fe;
+    gap: 12px;
+  }
+  .nh-navbar-item.mobile:last-child {
+    border-bottom: none;
+  }
+  .nh-navbar-icon.left {
+    font-size: 1.2rem;
+    margin-bottom: 0;
+    margin-right: 12px;
+    background: rgba(255,255,255,0.259);
+    border-radius: 30%;
+    padding: 7px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .nh-navbar-label {
+    font-size: 1.05rem;
+    background: none;
+  }
+  .nh-hero-title {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+    text-align: center;
+    padding: 0 8vw;
+  }
+  .nh-hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 24px;
+    text-align: center;
+    padding: 0 6vw;
+    max-width: 95vw;
+  }
+  .nh-hero-content {
+    margin-top: 32px;
+    margin-bottom: 0;
+    padding: 0;
+  }
+  .nh-hero-img-placeholder {
+    width: 95vw;
+    height: 160px;
+  }
+  .nh-navbar-actions {
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 0;
+    width: 100%;
+    align-items: stretch;
+    margin-top: 8px;
+  }
+  .nh-navbar-cta, .nh-navbar-chatbot {
+    width: 100%;
+    font-size: 0.98rem;
+    padding: 10px 0;
+    justify-content: center;
+  }
+}
+@media (min-width: 901px) {
+  .nh-navbar-menu {
+    display: flex !important;
+  }
+  .nh-navbar-hamburger {
+    display: none !important;
+  }
+}
+
+/* ---------------- Layering ---------------- */
+
+.main-container, .nh-navbar, .nh-hero-section, .nh-floating-chat {
+  position: relative;
+  z-index: 2;
+}
+
+.gradient-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(135deg, #800080 0%, #800080 50%, #800080 100%);
+  opacity: 0.92;
+}
+
+.nh-bg-vector-lg {
+  display: block;
+}
+@media (max-width: 900px) {
+  .nh-bg-vector-lg {
+    display: none !important;
+  }
+}
+
+.nh-bg-vector {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  opacity: 0.85;
+  pointer-events: none;
+  max-width: 40vw;
+  height: auto;
+}
+.nh-bg-vector-left {
+  left: 0;
+  margin-left: 0.5vw;
+  transform: translateY(-23%) scale(1.1);
+}
+.nh-bg-vector-right {
+  right: 0;
+  margin-right: 0.0vw;
+  transform: translateY(9%) scale(1.0);
+}
+
+@media (max-width: 900px) {
+  .nh-bg-vector {
+    max-width: 60vw;
+    opacity: 0.6;
+  }
+}
+
+/* About page and shared hero background styles */
+
+.nh-bg-art {
+  pointer-events: none;
+}
+
+.nh-bg-vector {
+  max-width: 50vw;
+  opacity: 0.7;
+}
+
+.nh-bg-img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+.nh-corner-logo {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  border-radius: 50%;
+  background: #1a0033;
+  border: 3px solid #fff;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+}
+
+.nh-corner-logo img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.nh-about-title {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 64px;
+  color: #1a0033;
+  margin-top: 40px;
+  margin-bottom: 32px;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* About Us Section Transition */
+.about-hero-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.about-hero-section.about-hero-active {
+  opacity: 1;
+  transform: translateY(0);
 }

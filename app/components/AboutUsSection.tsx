@@ -38,7 +38,7 @@ const AboutUsSection = () => (
         textAlign: "center",
       }}
     >
-      <h2 style={{ fontSize: 32, marginBottom: 16, color: "#1a0033", fontWeight: 700 }}>Who We Are</h2>
+      <h2 style={{ fontSize: 32, marginBottom: 16, color: "#1a0033", fontWeight: 700 }}>Who We Are !</h2>
       <p style={{ fontSize: 20, color: "#3a2a5d", lineHeight: 1.7 }}>
         Namdapha House is a vibrant student community dedicated to fostering connections, collaboration, and growth. Our mission is to create a welcoming environment where students can build lasting friendships, participate in exciting events, and access valuable resources. Whether you're looking to join a club, attend an event, or simply connect with like-minded peers, Namdapha House is your home on campus.
       </p>

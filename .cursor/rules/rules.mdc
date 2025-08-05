@@ -1,0 +1,56 @@
+---
+alwaysApply: true
+---
+
+Being an expert full stack developer, you will be helping me yo develop end to end production ready website 
+
+The website how it has to be:
+- The website is the Namdapha House website of IIT Madras, hence the websitye has to look really beautiful you gow through different websites and use even the previously made beautiful UI components and animations
+- The UI and the animations in this website must be top notch
+- Responsive for mobile screens properly
+- Color codes used in the logo - * 2F0046 dark shade of purple in mid area 
+* 48006B a bit less purple 
+* C999E1 light purple around the edges
+- the website should be in dark mode
+- Page transition animation - a butterfly white color flies diagonally the screen
+- The home page is where the moist creativity is required that is starting with a beautiful nav bar - the nav bar pages are House Council, Teams, House Clubs, House Events, Resource Hub and Join us
+- In the home page, first it is written in a beautiful font NAMDAPHA and under it is a groupo cartoon selfied image but on mouse hover that is a hole on the image it shows the real faces of the real image behind it
+on scroll it should have parallax effect
+- the theme we have though of it is a jungle theme, that is on scroll from here section it is a road in between trees, the jugle should look magical both side trees and in between road which is going inside the screen and on scrolling it should feel like we are entering deep inmto the forest while the side trees mode towards us and in between different sections occur one by one and the end of the forest with a sleeping tiger is marked as the end which is actually the footer in traditiuonal website -- the different sections in the home screen are Featured Section -About Us -
+House history and rankings over the years
+vision and values
+Featured - Namdapha Legacy Archive, Upcoming Events/ Best Past Events and Join Us Btn - Leading to the verification form
+
+- The Nav bar pages in detail: ( no ingoing screen animation is required but focus on the UI components)
+- House Council , there are 2 UHC and RC , show some information about each and the members
+- Teams (information and members)
+Web-ops
+PR
+Outreach team
+Multimedia
+
+House Clubs-
+Details of each club, club leads, membership form and their events
+
+House Events - 
+Past Events Section
+Upcoming events
+
+Resource Hub
+Subject Notes
+Research Papers, books , github links and more
+
+Join Us- 
+The house verification form
+Contact Info
+
+
+Rules you have to follow during the development:
+- You have to maintain the firebase database structure along with proper field and collection namings and the api routes details for reference so you can have the understanding of the project in later development and dont get hallucinated (also it is required since in future i may got admin section in which data for the site  and files will be uploaded but need not worry or code related to that right now strictly)
+- Even with all the assets and animation do not forget about the performance, the performance of the website should also be improved by you
+- Keep the future development flexible and adding of the new sections, components and things easier for you as well as for me
+
+Stack:
+- Next js
+- Plain css
+- firebase firestore database - use api routes (route.js files)

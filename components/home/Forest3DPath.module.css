@@ -1,0 +1,423 @@
+.forest3DContainer {
+  position: relative;
+  min-height: 600vh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(45, 27, 105, 0.3) 5%,
+    #2d1b69 15%,
+    #4a1a4a 35%,
+    #2d5d2f 55%,
+    #1a4a4b 75%,
+    #0a0a0a 100%
+  );
+  perspective: 2000px;
+  perspective-origin: center center;
+}
+
+/* Sky Background */
+.skyBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60vh;
+  background: linear-gradient(
+    180deg,
+    rgba(45, 27, 105, 0.9) 0%,
+    rgba(74, 26, 74, 0.7) 30%,
+    rgba(45, 93, 47, 0.5) 60%,
+    transparent 100%
+  );
+  z-index: -2;
+}
+
+/* Distance Fog */
+.distanceFog {
+  position: fixed;
+  top: 30vh;
+  left: 0;
+  right: 0;
+  height: 40vh;
+  background: radial-gradient(
+    ellipse at center bottom,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(201, 153, 225, 0.1) 30%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Forest Layers */
+.forestLayer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+/* Distant Trees (Background) */
+.distantTrees {
+  position: absolute;
+  top: 40vh;
+  left: 0;
+  right: 0;
+  height: 30vh;
+  z-index: -1;
+}
+
+.treeRow {
+  display: flex;
+  justify-content: space-around;
+  height: 100%;
+  opacity: 0.3;
+}
+
+.distantTree {
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(45, 93, 47, 0.6) 40%,
+    rgba(15, 61, 62, 0.8) 100%
+  );
+  border-radius: 50% 50% 0 0;
+  filter: blur(2px);
+}
+
+.tree0 { transform: scale(0.8, 1.2); }
+.tree1 { transform: scale(1.1, 0.9); }
+.tree2 { transform: scale(0.9, 1.3); }
+.tree3 { transform: scale(1.2, 1.1); }
+
+/* Mid-distance Trees */
+.midTrees {
+  position: absolute;
+  top: 35vh;
+  width: 50%;
+  height: 40vh;
+  z-index: 2;
+}
+
+.leftTreeGroup {
+  position: absolute;
+  left: -20%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rightTreeGroup {
+  position: absolute;
+  right: -20%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.midTree {
+  position: absolute;
+  width: 60px;
+  height: 80%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(45, 93, 47, 0.7) 30%,
+    rgba(15, 61, 62, 0.9) 100%
+  );
+  border-radius: 60% 60% 0 0;
+  opacity: 0.6;
+  filter: blur(1px);
+}
+
+.midTreeLeft0 { left: 10%; top: 10%; transform: scale(0.9, 1.1); }
+.midTreeLeft1 { left: 30%; top: 5%; transform: scale(1.1, 1.3); }
+.midTreeLeft2 { left: 50%; top: 15%; transform: scale(0.8, 1.0); }
+
+.midTreeRight0 { right: 10%; top: 8%; transform: scale(1.0, 1.2); }
+.midTreeRight1 { right: 30%; top: 12%; transform: scale(1.2, 1.1); }
+.midTreeRight2 { right: 50%; top: 6%; transform: scale(0.9, 1.4); }
+
+/* 3D Forest Path */
+.pathContainer {
+  position: fixed;
+  top: 50vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 50vh;
+  z-index: 3;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.forestPath {
+  position: relative;
+  height: 100%;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transform-origin: center bottom;
+}
+
+.pathSurface {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 150vh;
+  background: linear-gradient(
+    0deg,
+    rgba(139, 115, 85, 0.9) 0%,
+    rgba(139, 115, 85, 0.7) 30%,
+    rgba(139, 115, 85, 0.5) 60%,
+    rgba(139, 115, 85, 0.2) 80%,
+    transparent 100%
+  );
+  clip-path: polygon(45% 100%, 55% 100%, 50.5% 0%, 49.5% 0%);
+  filter: blur(0.5px);
+}
+
+.pathEdgeLeft,
+.pathEdgeRight {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 150vh;
+  background: linear-gradient(
+    0deg,
+    rgba(101, 85, 65, 0.8) 0%,
+    rgba(101, 85, 65, 0.6) 50%,
+    transparent 100%
+  );
+}
+
+.pathEdgeLeft {
+  left: 45%;
+  transform: skewY(-1deg);
+}
+
+.pathEdgeRight {
+  right: 45%;
+  transform: skewY(1deg);
+}
+
+.pathMarkers {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 150vh;
+  transform-style: preserve-3d;
+}
+
+.pathMarker {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 20px;
+  background: rgba(180, 160, 140, 0.6);
+  border-radius: 1px;
+}
+
+/* Foreground Trees */
+.foregroundTrees {
+  position: absolute;
+  top: 20vh;
+  width: 50%;
+  height: 60vh;
+  z-index: 4;
+}
+
+.leftForeground {
+  position: absolute;
+  left: -30%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rightForeground {
+  position: absolute;
+  right: -30%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.foregroundTree {
+  position: absolute;
+  width: 80px;
+  height: 90%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(45, 93, 47, 0.8) 20%,
+    rgba(15, 61, 62, 1) 100%
+  );
+  border-radius: 70% 70% 0 0;
+  opacity: 0.9;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.foregroundTree::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  right: 10%;
+  height: 60%;
+  background: linear-gradient(
+    180deg,
+    rgba(74, 120, 74, 0.3) 0%,
+    rgba(45, 93, 47, 0.6) 100%
+  );
+  border-radius: 50% 50% 0 0;
+}
+
+.fgTreeLeft0 { left: 20%; top: 5%; transform: scale(1.1, 1.2); }
+.fgTreeLeft1 { left: 40%; top: 15%; transform: scale(0.9, 1.4); }
+
+.fgTreeRight0 { right: 20%; top: 10%; transform: scale(1.2, 1.1); }
+.fgTreeRight1 { right: 40%; top: 8%; transform: scale(1.0, 1.3); }
+
+/* Floating Particles */
+.floatingParticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(
+    circle,
+    rgba(201, 153, 225, 0.8) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+/* Light Rays */
+.lightRays {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lightRay {
+  position: absolute;
+  top: 10vh;
+  width: 3px;
+  height: 50vh;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(201, 153, 225, 0.15) 30%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 100%
+  );
+  transform-origin: top center;
+  filter: blur(2px);
+}
+
+/* Content Sections */
+.contentSections {
+  position: relative;
+  z-index: 6;
+  padding-top: 100vh;
+}
+
+.contentSections > * {
+  margin-bottom: 150vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .forest3DContainer {
+    min-height: 300vh;
+  }
+  
+  .distantTree {
+    width: 25px;
+  }
+  
+  .midTree {
+    width: 40px;
+  }
+  
+  .foregroundTree {
+    width: 60px;
+  }
+  
+  .pathSurface {
+    clip-path: polygon(40% 100%, 60% 100%, 52% 0%, 48% 0%);
+  }
+  
+  .pathEdgeLeft {
+    left: 40%;
+  }
+  
+  .pathEdgeRight {
+    right: 40%;
+  }
+  
+  .contentSections {
+    padding-top: 80vh;
+  }
+  
+  .contentSections > * {
+    margin-bottom: 100vh;
+    min-height: 50vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .forest3DContainer {
+    min-height: 250vh;
+  }
+  
+  .pathSurface {
+    clip-path: polygon(35% 100%, 65% 100%, 53% 0%, 47% 0%);
+  }
+  
+  .pathEdgeLeft {
+    left: 35%;
+  }
+  
+  .pathEdgeRight {
+    right: 35%;
+  }
+  
+  .contentSections > * {
+    margin-bottom: 80vh;
+    min-height: 40vh;
+  }
+}

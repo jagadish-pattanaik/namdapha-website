@@ -1,0 +1,241 @@
+.forestContainer {
+  position: relative;
+  min-height: 300vh; /* Allow for long scrolling */
+  overflow: hidden;
+  background: var(--gradient-forest);
+}
+
+.backgroundGradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    #0f3d3e 0%,
+    #1a4a4b 30%,
+    #2d5d2f 60%,
+    #0a0a0a 100%
+  );
+  z-index: -3;
+}
+
+.fogOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(201, 153, 225, 0.05) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.treeLayer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+/* Tree Layers */
+.treesBack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  opacity: 0.3;
+  filter: blur(2px);
+}
+
+.treesMiddle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  opacity: 0.6;
+  filter: blur(1px);
+}
+
+.treesFront {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  opacity: 0.8;
+}
+
+.treesLeft {
+  left: -10%;
+  background-image: 
+    linear-gradient(transparent 0%, transparent 30%, rgba(47, 95, 79, 0.8) 30%, rgba(47, 95, 79, 0.9) 100%),
+    radial-gradient(ellipse at 20% 100%, rgba(15, 61, 62, 0.9) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 90%, rgba(45, 93, 47, 0.7) 0%, transparent 60%),
+    radial-gradient(ellipse at 60% 85%, rgba(15, 61, 62, 0.8) 0%, transparent 50%);
+}
+
+.treesRight {
+  right: -10%;
+  background-image: 
+    linear-gradient(transparent 0%, transparent 30%, rgba(47, 95, 79, 0.8) 30%, rgba(47, 95, 79, 0.9) 100%),
+    radial-gradient(ellipse at 80% 100%, rgba(15, 61, 62, 0.9) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 90%, rgba(45, 93, 47, 0.7) 0%, transparent 60%),
+    radial-gradient(ellipse at 40% 85%, rgba(15, 61, 62, 0.8) 0%, transparent 50%);
+}
+
+/* Forest Road */
+.roadContainer {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.road {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 100%;
+  background: linear-gradient(
+    0deg,
+    var(--color-road) 0%,
+    rgba(139, 115, 85, 0.8) 50%,
+    rgba(139, 115, 85, 0.3) 80%,
+    transparent 100%
+  );
+  border-radius: 0 0 50% 50%;
+  clip-path: polygon(40% 100%, 60% 100%, 55% 0%, 45% 0%);
+}
+
+.roadLines {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0%,
+    transparent 20px,
+    rgba(255, 255, 255, 0.6) 20px,
+    rgba(255, 255, 255, 0.6) 40px
+  );
+  opacity: 0.7;
+}
+
+/* Content Container */
+.contentContainer {
+  position: relative;
+  z-index: 3;
+  padding-top: 50vh;
+}
+
+/* Magical Particles */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, rgba(201, 153, 225, 0.8) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+/* Section Styling */
+.contentContainer > * {
+  margin-bottom: 100vh;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .forestContainer {
+    min-height: 250vh;
+  }
+  
+  .treesBack,
+  .treesMiddle,
+  .treesFront {
+    width: 60%;
+  }
+  
+  .roadContainer {
+    width: 120px;
+  }
+  
+  .road {
+    width: 100px;
+  }
+  
+  .contentContainer {
+    padding-top: 40vh;
+  }
+  
+  .contentContainer > * {
+    margin-bottom: 60vh;
+    min-height: 40vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .forestContainer {
+    min-height: 200vh;
+  }
+  
+  .treesBack,
+  .treesMiddle,
+  .treesFront {
+    width: 70%;
+  }
+  
+  .roadContainer {
+    width: 100px;
+  }
+  
+  .road {
+    width: 80px;
+  }
+  
+  .contentContainer > * {
+    margin-bottom: 50vh;
+    min-height: 30vh;
+  }
+}
